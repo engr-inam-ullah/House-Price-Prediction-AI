@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block heading %}Welcome to <span>ediScan AI</span>{% endblock %}
+{% block sub %}Pakistan House Price Prediction Dashboard · Analyze • Predict • Invest Smart{% endblock %}
+{% block content %}
+<div class="grid stats">
+  <div class="card stat"><i><svg class="ic"><use href="#i-home"/></svg></i><div><small>Total Predictions</small><b id="total">0</b></div></div>
+  <div class="card stat"><i><svg class="ic"><use href="#i-bars"/></svg></i><div><small>Average Predicted Price</small><b id="average">—</b></div></div>
+  <div class="card stat"><i><svg class="ic"><use href="#i-pin"/></svg></i><div><small>Most Popular City</small><b id="popular">—</b></div></div>
+  <a class="card stat" href="/predict"><i><svg class="ic"><use href="#i-calc"/></svg></i><div><small>Quick Action</small><b>Predict →</b></div></a>
+</div>
+<div class="grid three">
+  <div class="card span2"><h2>Price Trend (your recent predictions)</h2><div class="body" id="trend"></div></div>
+  <div class="card"><h2>Property Distribution</h2><div class="body" id="types"></div></div>
+</div>
+<div class="grid three">
+  <div class="card"><h2>Average by City</h2><div class="body" id="city"></div></div>
+  <div class="card span2"><h2>Recent Predictions <a href="/history">View All →</a></h2>
+    <div class="body scroll"><table><thead><tr><th>Type</th><th>Location</th><th>City</th><th>Price (PKR)</th><th>Date</th></tr></thead><tbody id="recent"></tbody></table></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

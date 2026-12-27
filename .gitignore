@@ -1,0 +1,34 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local databases and user data
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup and temporary files
+*_backup.*
+*_before_restore.*
+*_damaged_before_restore.*
+*_recovered.*
+*.tmp
+
+# Accidental empty files
+/powershell
+/rmdir
+/tasklist
+/edi_frontend/copy
+/edi_frontend/type

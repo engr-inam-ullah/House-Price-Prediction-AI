@@ -1,0 +1,6 @@
+Flask>=2.3
+gunicorn
+joblib
+pandas
+scikit-learn==1.9.1
+xgboost

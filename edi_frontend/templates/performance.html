@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block heading %}Model <span>Performance</span>{% endblock %}
+{% block sub %}Evaluate and compare our AI models{% endblock %}
+{% block content %}
+<p class="notice" id="notice" hidden>No evaluation results added yet. Run <code>export_metrics_snippet.py</code> code in your training notebook, then replace <code>model_metrics.json</code>.</p>
+<div class="grid two">
+  <div class="card"><h2>Model Comparison</h2><div class="body scroll"><table>
+    <thead><tr><th>Model</th><th>R² ↑</th><th>MAE ↓</th><th>RMSE ↓</th></tr></thead><tbody id="metrics"></tbody></table></div></div>
+  <div class="card"><h2>R² Score Comparison</h2><div class="body" id="r2"></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/performance.js') }}"></script>{% endblock %}

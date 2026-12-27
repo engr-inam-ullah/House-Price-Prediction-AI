@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block heading %}Prediction <span>History</span>{% endblock %}
+{% block sub %}View your past predictions{% endblock %}
+{% block content %}
+<div class="card"><h2>Prediction Records</h2>
+  <div class="body">
+    <input class="field" id="filter" placeholder="Search city, location, type or date..." aria-label="Search history">
+    <div class="scroll"><table>
+      <thead><tr><th>#</th><th>Date</th><th>City</th><th>Location</th><th>Type</th><th>Area</th><th>Beds</th><th>Price (PKR)</th><th></th></tr></thead>
+      <tbody id="rows"></tbody></table></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}"></script>{% endblock %}

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} · ediScan AI</title>
+
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+  margin: 10px 0 16px;
+}
+
+.theme-option {
+  border: 1px solid #d1d5db;
+  border-radius: 9px;
+  padding: 10px 7px;
+  background: #fff;
+  color: #1f2937;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.theme-option:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: 0 3px 10px rgba(0,0,0,.12);
+}
+
+.theme-option.active {
+  border: 2px solid var(--primary);
+  background: var(--light);
+}
+
+.theme-heading {
+  margin: 14px 0 8px;
+  font-size: 13px;
+  color: var(--primary);
+}
+
+.theme-option span {
+  display: block;
+  height: 7px;
+  border-radius: 5px;
+  margin-top: 7px;
+}
+
+.theme-option small {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+{% macro icon(n) %}
+<svg class="ic"><use href="#i-{{ n }}"/></svg>
+{% endmacro %}
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 12h.1M12 12h.1M16 12h.1M8 16h.1M12 16h.1M16 16h.1"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4c0 3 2 4 4 4M16 6h4c0 3-2 4-4 4M12 13v5M8 20h8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8 8 8 0 00-7 4M4 4v4h4M12 8v4l3 2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.5h.1"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 15-5 16 0"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 00-14 0c0 5 7 11 7 11zM12 12a2 2 0 100-4 2 2 0 000 4z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c3 0 0-4 3-4h3c5 0 3-14-6-14zM7 11h.1M10 7h.1M15 7h.1"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<aside class="sidebar" id="sidebar">
+
+  <a class="brand" href="/">
+    {{ icon('home') }}
+    <b>ediScan AI</b>
+    <small>Smart Property Analytics</small>
+  </a>
+
+  <nav>
+  {% for key, label, ic, url in [
+    ('dashboard','Dashboard','grid','/'),
+    ('predict','Price Prediction','calc','/predict'),
+    ('analytics','Analytics','bars','/analytics'),
+    ('performance','Model Performance','trophy','/performance'),
+    ('history','Prediction History','clock','/history'),
+    ('about','About','info','/about'),
+    ('profile','User Profile','user','/profile')
+  ] %}
+    <a href="{{ url }}" class="{{ 'active' if active == key }}">
+      {{ icon(ic) }}
+      <span>{{ label }}</span>
+    </a>
+  {% endfor %}
+  </nav>
+
+  <div class="promo">
+    {{ icon('home') }}
+    <b>AI Powered<br>House Price Prediction<br>in Pakistan</b>
+    <em>Smarter Choices,<br>Brighter Future</em>
+  </div>
+
+  <small class="copy">
+    © 2026 ediScan AI<br>
+    Pakistan Real Estate Analytics
+  </small>
+
+</aside>
+
+<main>
+
+  <header class="topbar">
+
+    <button class="round menu" id="menuBtn" aria-label="Menu">
+      {{ icon('menu') }}
+    </button>
+
+    <form class="search" action="/history">
+      {{ icon('pin') }}
+      <input name="q" placeholder="Search location, property..." aria-label="Search">
+    </form>
+
+    <button class="round" id="themeBtn" aria-label="Change color">
+      {{ icon('palette') }}
+    </button>
+
+    <a class="user" href="/profile">
+      <i class="avatar" data-avatar>{{ profile.name[:1]|upper }}</i>
+      <span>{{ profile.name }}</span>
+    </a>
+
+  </header>
+
+  <!-- THEME SELECTOR -->
+
+  <div class="themepanel" id="themePanel" hidden>
+
+    <b>Choose Your Website Theme</b>
+
+    <h4 class="theme-heading">Classic Colors</h4>
+
+    <div class="swatches">
+      {% for n, c in [
+        ('Teal','#0f9b8e'),
+        ('Blue','#2563eb'),
+        ('Purple','#7c3aed'),
+        ('Green','#16a34a'),
+        ('Orange','#ea580c'),
+        ('Rose','#e11d48'),
+        ('Slate','#475569')
+      ] %}
+      <button data-color="{{ c }}"
+              style="background:{{ c }}"
+              title="{{ n }}"
+              aria-label="{{ n }}">
+      </button>
+      {% endfor %}
+    </div>
+
+    <h4 class="theme-heading">30 Professional Color Combinations</h4>
+
+    <div class="theme-grid">
+
+      {% for n, id, primary, secondary in [
+        ('Ocean Breeze','ocean','#123B5D','#20B2AA'),
+        ('Royal Gold','royal','#172554','#D4A853'),
+        ('Purple Bloom','purple','#542B81','#E879A9'),
+        ('Emerald Mint','emerald','#14532D','#6EE7B7'),
+        ('Sunset Orange','sunset','#7C2D12','#FB923C'),
+        ('Indigo Cyan','indigo','#312E81','#22D3EE'),
+        ('Burgundy Rose','burgundy','#701A36','#FDA4AF'),
+        ('Slate Lime','slate','#374151','#A3E635'),
+        ('Midnight Blue','midnight','#0F172A','#38BDF8'),
+        ('Sapphire Silver','sapphire','#1E3A8A','#CBD5E1'),
+        ('Forest Gold','forest','#14532D','#EAB308'),
+        ('Coral Peach','coral','#9F1239','#FDBA74'),
+        ('Lavender Sky','lavender','#6D28D9','#BAE6FD'),
+        ('Aqua Marine','aqua','#155E75','#5EEAD4'),
+        ('Ruby Red','ruby','#881337','#FB7185'),
+        ('Coffee Cream','coffee','#4B3621','#D6A77A'),
+        ('Arctic Blue','arctic','#075985','#BAE6FD'),
+        ('Olive Sage','olive','#3F6212','#BEF264'),
+        ('Plum Silver','plum','#581C87','#D8B4FE'),
+        ('Copper Bronze','copper','#7C2D12','#D97706'),
+        ('Cyber Neon','cyber','#18181B','#A3E635'),
+        ('Electric Violet','violet','#4C1D95','#C084FC'),
+        ('Deep Teal','deepteal','#134E4A','#2DD4BF'),
+        ('Rose Gold','rosegold','#881337','#F9A8D4'),
+        ('Steel Blue','steel','#334155','#7DD3FC'),
+        ('Amber Night','amber','#292524','#F59E0B'),
+        ('Tropical Green','tropical','#166534','#FACC15'),
+        ('Cherry Blossom','cherry','#9D174D','#FBCFE8'),
+        ('Royal Ocean','royalocean','#1E40AF','#67E8F9'),
+        ('Graphite Orange','graphite','#27272A','#FB923C')
+      ] %}
+
+      <button class="theme-option"
+              data-theme="{{ id }}"
+              type="button"
+              title="{{ n }}">
+
+        {{ n }}
+
+        <span style="background:linear-gradient(90deg,{{ primary }} 50%,{{ secondary }} 50%)"></span>
+
+        <small>{{ primary }} / {{ secondary }}</small>
+
+      </button>
+
+      {% endfor %}
+
+    </div>
+
+    <h4 class="theme-heading">Custom Color</h4>
+
+    <label>
+      Choose your own color
+      <input type="color" id="customColor" value="#0f9b8e">
+    </label>
+
+    <button class="btn small" id="resetColor" type="button">
+      Reset Default
+    </button>
+
+  </div>
+
+  <section class="hero">
+
+    <div class="hero-icon">
+      {{ icon('home') }}
+    </div>
+
+    <div>
+      <h1>{% block heading %}{{ title }}{% endblock %}</h1>
+      <p>{% block sub %}{% endblock %}</p>
+    </div>
+
+    <div class="hero-art"
+         style="background-image:url('{{ url_for('static', filename='img/banner.jpg') }}')">
+    </div>
+
+  </section>
+
+  {% block content %}{% endblock %}
+
+</main>
+
+<div class="toast" id="toast" role="alert"></div>
+
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+
+<script>
+/* ---------- Professional Theme Selection ---------- */
+
+const professionalThemes = {
+  ocean:      ["#123B5D","#20B2AA","#67E8F9"],
+  royal:      ["#172554","#D4A853","#FDE68A"],
+  purple:     ["#542B81","#E879A9","#C4B5FD"],
+  emerald:    ["#14532D","#6EE7B7","#A7F3D0"],
+  sunset:     ["#7C2D12","#FB923C","#FDBA74"],
+  indigo:     ["#312E81","#22D3EE","#A5F3FC"],
+  burgundy:   ["#701A36","#FDA4AF","#FECDD3"],
+  slate:      ["#374151","#A3E635","#D9F99D"],
+  midnight:   ["#0F172A","#38BDF8","#BAE6FD"],
+  sapphire:   ["#1E3A8A","#CBD5E1","#93C5FD"],
+  forest:     ["#14532D","#EAB308","#BBF7D0"],
+  coral:      ["#9F1239","#FDBA74","#FECDD3"],
+  lavender:   ["#6D28D9","#BAE6FD","#DDD6FE"],
+  aqua:       ["#155E75","#5EEAD4","#A5F3FC"],
+  ruby:       ["#881337","#FB7185","#FDA4AF"],
+  coffee:     ["#4B3621","#D6A77A","#F5DEB3"],
+  arctic:     ["#075985","#BAE6FD","#E0F2FE"],
+  olive:      ["#3F6212","#BEF264","#ECFCCB"],
+  plum:       ["#581C87","#D8B4FE","#E9D5FF"],
+  copper:     ["#7C2D12","#D97706","#FED7AA"],
+  cyber:      ["#18181B","#A3E635","#D9F99D"],
+  violet:     ["#4C1D95","#C084FC","#DDD6FE"],
+  deepteal:   ["#134E4A","#2DD4BF","#99F6E4"],
+  rosegold:   ["#881337","#F9A8D4","#FBCFE8"],
+  steel:      ["#334155","#7DD3FC","#BAE6FD"],
+  amber:      ["#292524","#F59E0B","#FCD34D"],
+  tropical:   ["#166534","#FACC15","#BBF7D0"],
+  cherry:     ["#9D174D","#FBCFE8","#FCE7F3"],
+  royalocean: ["#1E40AF","#67E8F9","#BFDBFE"],
+  graphite:   ["#27272A","#FB923C","#FDBA74"]
+};
+
+function applyProfessionalTheme(id) {
+  const colors = professionalThemes[id];
+
+  if (!colors) return;
+
+  const root = document.documentElement;
+
+  root.style.setProperty("--primary", colors[0]);
+  root.style.setProperty("--secondary", colors[1]);
+  root.style.setProperty("--accent", colors[2]);
+
+  try {
+    localStorage.setItem("edi-theme", id);
+    localStorage.removeItem("edi-color");
+  } catch (e) {}
+
+  document.querySelectorAll(".theme-option").forEach(button => {
+    button.classList.toggle("active", button.dataset.theme === id);
+  });
+
+  const picker = document.querySelector("#customColor");
+  if (picker) picker.value = colors[0];
+}
+
+/* Theme buttons */
+
+document.querySelectorAll("[data-theme]").forEach(button => {
+  button.addEventListener("click", () => {
+    applyProfessionalTheme(button.dataset.theme);
+  });
+});
+
+/* Restore previously selected combination */
+
+try {
+  const savedTheme = localStorage.getItem("edi-theme");
+
+  if (savedTheme && professionalThemes[savedTheme]) {
+    applyProfessionalTheme(savedTheme);
+  }
+} catch (e) {}
+
+/* Reset also clears combination theme */
+
+document.querySelector("#resetColor").addEventListener("click", () => {
+  try {
+    localStorage.removeItem("edi-theme");
+    localStorage.removeItem("edi-color");
+  } catch (e) {}
+
+  document.documentElement.style.setProperty("--primary", "#0f9b8e");
+  document.documentElement.style.removeProperty("--secondary");
+  document.documentElement.style.removeProperty("--accent");
+
+  document.querySelector("#customColor").value = "#0f9b8e";
+
+  document.querySelectorAll(".theme-option").forEach(button => {
+    button.classList.remove("active");
+  });
+});
+</script>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

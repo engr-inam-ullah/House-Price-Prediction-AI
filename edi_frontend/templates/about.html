@@ -1,0 +1,67 @@
+
+{% extends "base.html" %}
+
+{% block heading %}About <span>ediScan AI</span>{% endblock %}
+
+{% block sub %}Pakistan House Price Prediction System · Smart Analytics · Better Decisions · A Brighter Future{% endblock %}
+
+{% block content %}
+<div class="grid two">
+
+  <div class="card">
+    <h2>Project Overview</h2>
+    <div class="body">
+      <p>ediScan AI is a platform that estimates house prices across Pakistan. It uses a machine learning model trained on real estate data to help buyers, sellers and investors make better decisions.</p>
+      <p>Results are estimates, not a formal property valuation.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>AI Technology</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Random Forest regression model</li>
+        <li>Python and Flask prediction API</li>
+        <li>Interactive visual analytics</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Key Features</h2>
+    <div class="body chips">
+      {% for f in ['Price Prediction','Market Analytics','City-wise Insights','Model Performance','Prediction History','Theme Colors'] %}
+        <span>{{ f }}</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Our Mission</h2>
+    <div class="body">
+      <p>To make Pakistan's real estate market more transparent and data-driven.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Our Team</h2>
+    <div class="body team">
+     {% for n in ['Inam Ullah', 'Naveed Iqbal', 'Khatir Shabab','Ahmad Ali', 'Nazim Ullah', 'Rizwan Ullah', 'Saif Ullah'] %}
+        <div>
+          <i class="avatar">{{ n[:1] }}</i>
+          <b>{{ n }}</b>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card banner" style="background-image:linear-gradient(90deg,var(--dark) 45%,transparent),url('{{ url_for('static', filename='img/minar.jpg') }}')">
+    <h3>
+      ediScan AI<br>
+      Building a Smarter Pakistan<br>
+      <small>with the Power of AI</small>
+    </h3>
+  </div>
+
+</div>
+{% endblock %}

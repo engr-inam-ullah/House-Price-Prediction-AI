@@ -1,0 +1,34 @@
+{
+  "models": [
+    {
+      "name": "Linear Regression",
+      "r2": 0.61,
+      "mae": 4346595.57,
+      "rmse": 6230823.27
+    },
+    {
+      "name": "Decision Tree",
+      "r2": 0.78,
+      "mae": 3006582.31,
+      "rmse": 4682542.37
+    },
+    {
+      "name": "Random Forest",
+      "r2": 0.80,
+      "mae": 2959009.47,
+      "rmse": 4512275.09
+    },
+    {
+      "name": "Gradient Boosting",
+      "r2": 0.76,
+      "mae": 3374157.28,
+      "rmse": 4884384.94
+    },
+    {
+      "name": "XGBoost",
+      "r2": 0.80,
+      "mae": 3002952.25,
+      "rmse": 4503065.35
+    }
+  ]
+}

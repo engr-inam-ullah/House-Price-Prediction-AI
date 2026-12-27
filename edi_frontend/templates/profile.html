@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block heading %}User <span>Profile</span>{% endblock %}
+{% block sub %}Manage your profile and account settings{% endblock %}
+{% block content %}
+<div class="grid three">
+  <div class="card center"><h2>Profile</h2><div class="body">
+    <i class="avatar big" data-avatar>{{ profile.name[:1]|upper }}</i>
+    <h3>{{ profile.name }}</h3><p>{{ profile.role }}</p>
+    <label class="btn small">Change photo<input type="file" id="photo" accept="image/*" hidden></label>
+  </div></div>
+  <div class="card span2"><h2>Account Settings</h2>
+    <form class="body form" id="profileForm">
+      <label>Full Name<input name="name" value="{{ profile.name }}" required maxlength="100"></label>
+      <label>Email<input name="email" type="email" value="{{ profile.email }}"></label>
+      <label>Phone<input name="phone" value="{{ profile.phone }}"></label>
+      <label>City<input name="city" value="{{ profile.city }}"></label>
+      <label>Role<input name="role" value="{{ profile.role }}"></label>
+      <button class="btn wide">Save Changes</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/profile.js') }}"></script>{% endblock %}
